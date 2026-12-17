@@ -1,0 +1,334 @@
+/* ==========================================================================
+   Assam Mart Responsive Breakpoints (Mobile-First & Adaptive Rules)
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .catalog-main .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .categories-grid,
+  .pillars-grid,
+  .beauty-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .products-grid,
+  .testimonials-grid,
+  .categories-directory-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .promo-banner,
+  .newsletter-box {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+    padding: var(--space-12) 0 var(--space-10);
+  }
+
+  .footer-brand-col {
+    grid-column: 1 / -1;
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid rgba(255, 248, 238, 0.12);
+  }
+
+  .footer-description {
+    max-width: 64ch;
+  }
+}
+
+@media (max-width: 840px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-nav-drawer.is-open {
+    display: block;
+  }
+
+  .navbar {
+    gap: var(--space-4);
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .catalog-layout,
+  .pdp-layout,
+  .cart-layout,
+  .about-split-grid,
+  .mission-vision-grid,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pdp-gallery,
+  .cart-summary-card {
+    position: static;
+  }
+
+  .mobile-filter-trigger {
+    display: inline-flex;
+  }
+
+  .filter-mobile-close {
+    display: inline-flex;
+  }
+
+  .filter-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(24, 18, 16, 0.45);
+    z-index: 190;
+  }
+
+  .filter-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(320px, 88vw);
+    z-index: 200;
+    border-radius: 0;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    transition: transform var(--transition-base);
+  }
+
+  .filter-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .catalog-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .catalog-controls-row {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+    padding: var(--space-10) 0 var(--space-8);
+  }
+
+  .footer-brand-col,
+  .footer-contact-col {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand-col {
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid rgba(255, 248, 238, 0.12);
+  }
+
+  .footer-contact-col {
+    padding-top: var(--space-6);
+    border-top: 1px solid rgba(255, 248, 238, 0.12);
+  }
+
+  .footer-bottom-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --navbar-height: 64px;
+    --announcement-height: 32px;
+  }
+
+  .container {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .announcement-bar {
+    font-size: 0.7rem;
+  }
+
+  .navbar {
+    gap: var(--space-2);
+  }
+
+  .brand-link {
+    gap: 0.45rem;
+  }
+
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-wordmark {
+    font-size: 1.15rem;
+  }
+
+  .nav-actions {
+    gap: 0.1rem;
+  }
+
+  .icon-action-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar-search-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-section {
+    min-height: 480px;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 18, 16, 0.72) 0%,
+      rgba(24, 18, 16, 0.85) 100%
+    );
+  }
+
+  .categories-grid,
+  .products-grid,
+  .catalog-main .products-grid,
+  .pillars-grid,
+  .beauty-grid,
+  .testimonials-grid,
+  .categories-directory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pdp-purchase-module {
+    padding: var(--space-5);
+  }
+
+  .pdp-buy-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .quantity-stepper {
+    justify-content: space-between;
+  }
+
+  .cart-items-panel,
+  .cart-summary-card {
+    padding: var(--space-4);
+  }
+
+  .cart-item-row {
+    grid-template-columns: 76px 1fr;
+    gap: var(--space-3);
+  }
+
+  .cart-item-thumb {
+    width: 76px;
+    height: 64px;
+  }
+
+  .cart-item-controls {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--space-2);
+  }
+
+  .promo-content,
+  .newsletter-box {
+    padding: var(--space-6);
+  }
+
+  .auth-section {
+    padding: var(--space-8) 0;
+  }
+
+  .auth-card {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .contact-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info-card,
+  .contact-form-card,
+  .mission-card {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .footer-links {
+    gap: var(--space-1);
+  }
+
+  .footer-link {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .section {
+    padding: var(--space-12) 0;
+  }
+
+  .notfound-card {
+    padding: var(--space-8) var(--space-5);
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-wordmark {
+    font-size: 1.02rem;
+  }
+
+  .icon-action-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .product-card-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+}

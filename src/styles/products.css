@@ -1,0 +1,348 @@
+/* ==========================================================================
+   Assam Mart Page Banners, Categories Directory & Product Listing Styles
+   ========================================================================== */
+
+.page-banner {
+  background: radial-gradient(
+      circle at 90% 20%,
+      rgba(214, 168, 79, 0.14) 0%,
+      transparent 55%
+    ),
+    var(--color-surface-warm);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-12) 0;
+}
+
+.page-banner h1 {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  margin-bottom: var(--space-3);
+}
+
+.page-banner-subtitle {
+  max-width: 64ch;
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+}
+
+/* Category Metadata Line */
+.category-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+.category-count {
+  font-weight: 500;
+}
+
+/* Categories Directory Grid */
+.categories-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+/* Empty State Card */
+.empty-state-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+}
+
+.empty-state-card h3 {
+  margin-bottom: var(--space-2);
+}
+
+.empty-state-card p {
+  max-width: 48ch;
+  margin: 0 auto var(--space-6);
+}
+
+/* ==========================================================================
+   Catalog Layout, Filter Sidebar, Search Bar & Sort Controls
+   ========================================================================== */
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.catalog-main {
+  min-width: 0;
+}
+
+.catalog-main .products-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Filter Sidebar */
+.filter-sidebar {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  position: sticky;
+  top: calc(var(--navbar-height) + var(--space-6));
+}
+
+.filter-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-5);
+}
+
+.filter-sidebar-header h2 {
+  font-size: 1.4rem;
+}
+
+.filter-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.filter-clear-link {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-primary-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.filter-clear-link:hover {
+  color: var(--color-primary-ink-hover);
+}
+
+.filter-mobile-close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  color: var(--color-dark);
+}
+
+.filter-group {
+  margin-bottom: var(--space-6);
+}
+
+.filter-group-title {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-subtle);
+  margin-bottom: var(--space-3);
+}
+
+.filter-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.filter-option-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 38px;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: left;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.filter-option-btn:hover {
+  background-color: var(--color-surface-warm);
+  color: var(--color-dark);
+}
+
+.filter-option-btn.is-active {
+  background-color: var(--color-primary);
+  color: var(--color-light);
+  font-weight: 600;
+}
+
+.filter-option-count {
+  font-size: var(--text-xs);
+  opacity: 0.85;
+}
+
+.filter-radio-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.filter-radio-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 34px;
+  padding: 0.25rem 0.4rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.filter-radio-label:hover {
+  color: var(--color-dark);
+}
+
+.filter-radio-label.is-active {
+  color: var(--color-primary-ink);
+  font-weight: 600;
+}
+
+.filter-radio-label input[type='radio'] {
+  accent-color: var(--color-primary);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.filter-sidebar-footer {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.filter-reset-full {
+  width: 100%;
+}
+
+.filter-reset-full:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Catalog Toolbar & Search Bar */
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.catalog-search-bar {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.catalog-search-icon {
+  position: absolute;
+  left: 0.9rem;
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+.catalog-search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 2.5rem 0 2.65rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-dark);
+  font-size: var(--text-sm);
+}
+
+.catalog-search-input:focus {
+  border-color: var(--color-primary-ink);
+}
+
+.catalog-search-clear {
+  position: absolute;
+  right: 0.5rem;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.catalog-search-clear:hover {
+  color: var(--color-dark);
+  background-color: var(--color-surface-warm);
+}
+
+.catalog-controls-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.mobile-filter-trigger {
+  display: none;
+}
+
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sort-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.sort-select {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-dark);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.catalog-results-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.results-count {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.results-count span {
+  color: var(--color-dark);
+  font-weight: 600;
+}
+
+.filter-backdrop {
+  display: none;
+}

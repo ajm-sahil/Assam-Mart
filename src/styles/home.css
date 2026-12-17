@@ -1,0 +1,701 @@
+/* ==========================================================================
+   Assam Mart Homepage, Cards, Promo Banner, Testimonials & Newsletter Styles
+   ========================================================================== */
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-hero-bg);
+  border-bottom: 3px solid var(--color-accent);
+  overflow: hidden;
+}
+
+.hero-media-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(20, 14, 12, 0.88) 0%,
+    rgba(20, 14, 12, 0.62) 52%,
+    rgba(20, 14, 12, 0.22) 100%
+  );
+}
+
+.hero-content-container {
+  position: relative;
+  z-index: 2;
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+
+.hero-content {
+  max-width: 630px;
+  color: var(--color-light);
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-3);
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1.5px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.hero-title {
+  color: var(--color-light);
+  font-size: var(--text-hero);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-4);
+}
+
+.hero-description {
+  color: rgba(255, 248, 238, 0.92);
+  font-size: var(--text-lg);
+  line-height: 1.68;
+  margin-bottom: var(--space-8);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.hero-btn-outline {
+  border: 1px solid rgba(255, 248, 238, 0.65);
+  color: var(--color-light);
+  background-color: rgba(24, 18, 16, 0.28);
+  backdrop-filter: blur(4px);
+}
+
+.hero-btn-outline:hover {
+  background-color: var(--color-hero-outline-hover-bg);
+  color: var(--color-hero-outline-hover-ink);
+  border-color: var(--color-hero-outline-hover-bg);
+}
+
+.hero-provenance-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(255, 248, 238, 0.18);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 248, 238, 0.8);
+}
+
+/* Category Grid & Cards */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.category-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+}
+
+.category-card-media {
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-surface-warm);
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.category-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.category-card:hover .category-card-image {
+  transform: scale(1.04);
+}
+
+.category-card-body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+.category-origin {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-primary-ink);
+  letter-spacing: 0.04em;
+}
+
+.category-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.category-title {
+  font-size: 1.3rem;
+  color: var(--color-dark);
+}
+
+.category-arrow {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.category-card:hover .category-arrow {
+  color: var(--color-primary-ink);
+  transform: translate(2px, -2px);
+}
+
+.category-description {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+/* Product Grid & Cards */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+}
+
+.product-card-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-surface-warm);
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.product-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.product-card:hover .product-card-image {
+  transform: scale(1.04);
+}
+
+.product-card-body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.product-category-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-subtle);
+}
+
+.product-discount-text {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-primary-ink);
+}
+
+.product-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.24;
+  margin-bottom: var(--space-2);
+}
+
+.product-card-title a:hover {
+  color: var(--color-primary-ink);
+}
+
+.product-card-excerpt {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  margin-bottom: var(--space-4);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-card-bottom {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-surface-warm);
+}
+
+.product-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.product-price {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.product-original-price {
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+  text-decoration: line-through;
+}
+
+.product-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.product-add-btn,
+.product-details-btn {
+  width: 100%;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+/* Fallback Container (Zero-Broken-Image Policy) */
+.image-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-surface-warm) 0%, var(--color-surface-tinted) 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.image-fallback-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-primary-ink);
+}
+
+/* Bespoke Heritage Vector Visual */
+.product-art-visual {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.product-art-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.product-card:hover .product-art-svg {
+  transform: scale(1.03);
+}
+
+/* Why Choose Assam Mart Pillars */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+}
+
+.pillar-card {
+  padding: var(--space-6);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pillar-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.pillar-icon-wrap {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-warm);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary-ink);
+  margin-bottom: var(--space-4);
+}
+
+.pillar-title {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-2);
+}
+
+.pillar-description {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+/* Natural Beauty of Assam Showcase */
+.beauty-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+}
+
+.beauty-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.beauty-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+}
+
+.beauty-card-media {
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-surface-warm);
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.beauty-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.beauty-card:hover .beauty-card-image {
+  transform: scale(1.04);
+}
+
+.beauty-card-body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.beauty-card-kicker {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary-ink);
+  margin-bottom: var(--space-2);
+}
+
+.beauty-card-title {
+  font-size: 1.3rem;
+  color: var(--color-dark);
+  margin-bottom: var(--space-2);
+}
+
+.beauty-card-summary {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: var(--space-4);
+}
+
+.beauty-card-location {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-surface-warm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-subtle);
+}
+
+.beauty-card-location svg {
+  color: var(--color-accent-dark);
+  flex-shrink: 0;
+}
+
+/* Promotional Heritage Banner */
+.promo-section {
+  padding: var(--space-8) 0 var(--space-16);
+}
+
+.promo-banner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: stretch;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #63131E 100%);
+  color: var(--color-light);
+  border: 1px solid rgba(214, 168, 79, 0.28);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.promo-content {
+  padding: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.promo-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-3);
+}
+
+.promo-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1.5px;
+  background-color: var(--color-accent);
+}
+
+.promo-title {
+  color: var(--color-light);
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  margin-bottom: var(--space-4);
+}
+
+.promo-description {
+  color: rgba(255, 248, 238, 0.92);
+  margin-bottom: var(--space-6);
+  max-width: 52ch;
+}
+
+.promo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.promo-btn-outline {
+  border: 1px solid rgba(255, 248, 238, 0.55);
+  color: var(--color-light);
+}
+
+.promo-btn-outline:hover {
+  background-color: rgba(255, 248, 238, 0.14);
+  border-color: var(--color-light);
+}
+
+.promo-visual {
+  min-height: 320px;
+}
+
+.promo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Sample Testimonials */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.testimonial-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.testimonial-card::before {
+  content: '\201C';
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  line-height: 0.7;
+  color: var(--color-accent);
+  display: block;
+  margin-bottom: -0.75rem;
+}
+
+.testimonial-quote {
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--color-dark);
+}
+
+.testimonial-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-4);
+}
+
+.testimonial-author {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.testimonial-location {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+/* Newsletter Section */
+.newsletter-section {
+  padding: var(--space-16) 0;
+}
+
+.newsletter-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-10);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.newsletter-copy h2 {
+  margin-bottom: var(--space-2);
+}
+
+.newsletter-form {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.newsletter-input {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-input-bg);
+  color: var(--color-dark);
+  font-size: var(--text-sm);
+}
+
+.newsletter-input:focus {
+  border-color: var(--color-primary-ink);
+  background-color: var(--color-input-focus-bg);
+}
+
+.form-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.form-feedback.is-error {
+  color: var(--color-error);
+}
+
+.form-feedback.is-success {
+  color: var(--color-success);
+}
